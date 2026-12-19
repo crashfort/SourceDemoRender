@@ -152,7 +152,7 @@ GameFnOverride game_get_start_movie_override_1()
 GameFnOverride game_get_eng_filter_time_override_2()
 {
     GameFnOverride ov;
-    ov.target = game_scan_pattern("engine.dll", "40 53 48 83 EC 40 80 3D ?? ?? ?? ?? ?? 48 8B D9 0F 29 74 24 ?? 0F 28 F1 74 2B 80 3D ?? ?? ?? ?? ?? 75 22", NULL);
+    ov.target = game_scan_pattern("engine.dll", "40 53 48 83 EC 40 80 3D ?? ?? ?? ?? ?? 48 8B D9 0F 29 74 24 ?? 0F 28 F1 0F 29 7C 24", NULL);
     ov.override = game_eng_filter_time_override_0;
     return ov;
 }
