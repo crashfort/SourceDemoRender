@@ -22,21 +22,6 @@ void game_prepare_and_send_sound_0(GameSndSample0* paint_buf, s32 num_samples)
 
 // ----------------------------------------------------------------
 
-void __cdecl game_snd_tx_stereo_override_0(void* unk, GameSndSample0* paint_buf, s32 paint_time, s32 end_time)
-{
-    if (!svr_movie_active())
-    {
-        return;
-    }
-
-    assert(game_state.snd_is_painting);
-
-    s32 num_samples = end_time - paint_time;
-    game_prepare_and_send_sound_0(paint_buf, num_samples);
-}
-
-// ----------------------------------------------------------------
-
 void __fastcall game_snd_device_tx_samples_override_0(void* p, void* edx, u32 unused)
 {
     if (!svr_movie_active())
@@ -68,7 +53,7 @@ void __cdecl game_snd_paint_chans_override_0(s32 end_time, bool is_underwater)
         return; // When movie is active we call this ourselves with the real number of samples write.
     }
 
-    // Will call game_snd_tx_stereo_override_0 or game_snd_device_tx_samples_override_0.
+    // Will call game_snd_device_tx_samples_override_0.
 
     using OrgFn = decltype(game_snd_paint_chans_override_0)*;
     OrgFn org_fn = (OrgFn)game_state.snd_paint_chans_hook.original;
@@ -84,7 +69,7 @@ void __cdecl game_snd_paint_chans_override_1(s64 end_time, bool is_underwater)
         return; // When movie is active we call this ourselves with the real number of samples write.
     }
 
-    // Will call game_snd_tx_stereo_override_0 or game_snd_device_tx_samples_override_0.
+    // Will call game_snd_device_tx_samples_override_0.
 
     using OrgFn = decltype(game_snd_paint_chans_override_1)*;
     OrgFn org_fn = (OrgFn)game_state.snd_paint_chans_hook.original;
@@ -170,11 +155,6 @@ void game_overrides_init()
     if (game_state.search_desc.caps & GAME_CAP_HAS_AUDIO)
     {
         game_hook_create(&game_state.search_desc.snd_paint_chans_override, &game_state.snd_paint_chans_hook);
-    }
-
-    if (game_state.search_desc.caps & GAME_CAP_AUDIO_DEVICE_1)
-    {
-        game_hook_create(&game_state.search_desc.snd_tx_stereo_override, &game_state.snd_tx_stereo_hook);
     }
 
     if (game_state.search_desc.caps & (GAME_CAP_AUDIO_DEVICE_1_5 | GAME_CAP_AUDIO_DEVICE_2))

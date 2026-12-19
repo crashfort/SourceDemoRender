@@ -103,15 +103,6 @@ void game_local_player_proxy_1(GameFnProxy* proxy, void* params, void* res)
 
 // ----------------------------------------------------------------
 
-void game_spec_target_or_local_player_proxy_0(GameFnProxy* proxy, void* params, void* res)
-{
-    using DestFn = void* (__cdecl*)();
-    DestFn fn = (DestFn)proxy->target;
-    *(void**)res = fn();
-}
-
-// ----------------------------------------------------------------
-
 void game_paint_buffer_proxy_0(GameFnProxy* proxy, void* params, void* res)
 {
     *(GameSndSample0**)res = **(GameSndSample0***)proxy->target;
@@ -240,15 +231,6 @@ s32 game_get_spec_target()
 
     s32 ret = 0;
     GAME_CALL_PROXY(game_state.search_desc.spec_target_proxy, NULL, &ret);
-    return ret;
-}
-
-void* game_get_spec_target_or_local_player()
-{
-    assert(game_state.search_desc.caps & GAME_CAP_HAS_LOCAL_PLAYER);
-
-    void* ret = 0;
-    GAME_CALL_PROXY(game_state.search_desc.spec_target_or_local_player_proxy, NULL, &ret);
     return ret;
 }
 

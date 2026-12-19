@@ -7,11 +7,6 @@ void* game_get_active_player()
         return game_get_active_player_dumb();
     }
 
-    if (game_state.search_desc.caps & GAME_CAP_LOCAL_PLAYER_SMART)
-    {
-        return game_get_active_player_smart();
-    }
-
     return NULL;
 }
 
@@ -38,9 +33,4 @@ void* game_get_active_player_dumb()
     }
 
     return player;
-}
-
-void* game_get_active_player_smart()
-{
-    return game_get_spec_target_or_local_player();
 }

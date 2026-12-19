@@ -14,12 +14,12 @@ enum // GameCaps
     GAME_CAP_HAS_VIDEO = SVR_BIT(3),
     GAME_CAP_HAS_AUTOSTOP = SVR_BIT(4),
     GAME_CAP_D3D9EX_VIDEO = SVR_BIT(5),
-    GAME_CAP_AUDIO_DEVICE_1 = SVR_BIT(6),
+    // UNUSED = SVR_BIT(6),
     GAME_CAP_AUDIO_DEVICE_1_5 = SVR_BIT(7),
     GAME_CAP_AUDIO_DEVICE_2 = SVR_BIT(8),
     GAME_CAP_64_BIT_AUDIO_TIME = SVR_BIT(9),
     GAME_CAP_LOCAL_PLAYER_DUMB = SVR_BIT(10),
-    GAME_CAP_LOCAL_PLAYER_SMART = SVR_BIT(11),
+    // UNUSED = SVR_BIT(11),
     GAME_CAP_HAS_LAGCOMP = SVR_BIT(12),
     GAME_CAP_HAS_STUDIO = SVR_BIT(13),
     GAME_CAP_HAS_INPUT = SVR_BIT(14),
@@ -129,7 +129,6 @@ struct GameSearchDesc
     GameFnProxy entity_velocity_proxy;
     GameFnProxy spec_target_proxy;
     GameFnProxy local_player_proxy;
-    GameFnProxy spec_target_or_local_player_proxy;
 
     // Input required:
     GameFnProxy player_buttons_proxy;
@@ -150,9 +149,6 @@ struct GameSearchDesc
     s32 snd_sample_rate;
     s32 snd_num_channels;
     s32 snd_bit_depth;
-
-    // Audio device 1 required:
-    GameFnOverride snd_tx_stereo_override;
 
     // Audio device 2 required:
     GameFnOverride snd_device_tx_samples_override;
@@ -237,7 +233,6 @@ struct GameState
     GameFnHook filter_time_hook;
 
     GameFnHook snd_paint_chans_hook;
-    GameFnHook snd_tx_stereo_hook;
     GameFnHook snd_device_tx_samples_hook;
 
     GameFnHook adjust_interpolation_amount_hook;
@@ -331,7 +326,6 @@ struct GameSndSample0
 };
 
 // Overriden functions built in the game:
-void __cdecl game_snd_tx_stereo_override_0(void* unk, GameSndSample0* paint_buf, s32 paint_time, s32 end_time);
 void __fastcall game_snd_device_tx_samples_override_0(void* p, void* edx, u32 unused);
 void __cdecl game_snd_paint_chans_override_0(s32 end_time, bool is_underwater);
 void __cdecl game_snd_paint_chans_override_1(s64 end_time, bool is_underwater);
@@ -363,7 +357,6 @@ void game_paint_time_proxy_1(GameFnProxy* proxy, void* params, void* res);
 void game_paint_time_proxy_2(GameFnProxy* proxy, void* params, void* res);
 void game_local_player_proxy_0(GameFnProxy* proxy, void* params, void* res);
 void game_local_player_proxy_1(GameFnProxy* proxy, void* params, void* res);
-void game_spec_target_or_local_player_proxy_0(GameFnProxy* proxy, void* params, void* res);
 void game_paint_buffer_proxy_0(GameFnProxy* proxy, void* params, void* res);
 void game_paint_buffer_proxy_1(GameFnProxy* proxy, void* params, void* res);
 void game_cvar_restrict_proxy_0(GameFnProxy* proxy, void* params, void* res);
@@ -379,7 +372,6 @@ u32 game_get_player_buttons(void* player);
 void* game_get_player_by_index(s32 idx);
 void* game_get_local_player();
 s32 game_get_spec_target();
-void* game_get_spec_target_or_local_player();
 s32 game_get_signon_state();
 s32 game_get_snd_paint_time_0();
 s64 game_get_snd_paint_time_1();
@@ -475,6 +467,5 @@ void game_input_frame();
 
 void* game_get_active_player();
 void* game_get_active_player_dumb();
-void* game_get_active_player_smart();
 
 // -----------------------------------------------
