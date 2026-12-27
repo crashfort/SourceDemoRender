@@ -1,3 +1,9 @@
+Version 49, 27 December 2026
+---------------------------
+
+* Fixes for latest update.
+* Removed support for 32 bit applications.
+
 Version 48, 23 September 2026
 ---------------------------
 
